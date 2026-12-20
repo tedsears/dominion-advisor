@@ -1,0 +1,39 @@
+Game #12345, unrated.
+Kingdom generated...
+T starts with 7 Coppers.
+T starts with 3 Estates.
+O starts with 7 Coppers.
+O starts with 3 Estates.
+T shuffles their deck.
+T draws 4 Coppers and an Estate.
+O shuffles their deck.
+O draws 5 cards.
+
+Turn 1 - Ted
+T plays 4 Coppers. (+$4)
+T buys and gains a Smithy.
+T draws 3 Coppers and 2 Estates.
+
+Turn 1 - Opp
+O plays 3 Coppers. (+$3)
+O buys and gains a Silver.
+O draws 5 cards.
+
+Turn 2 - Ted
+T plays 3 Coppers. (+$3)
+T buys and gains a Village.
+T shuffles their deck.
+T draws 2 Coppers, an Estate, a Smithy and a Village.
+
+Turn 2 - Opp
+O plays 4 Coppers. (+$4)
+O buys and gains a Militia.
+O shuffles their deck.
+O draws 5 cards.
+
+Turn 3 - Ted
+T plays a Village.
+T draws a Copper.
+T gets +2 Actions.
+T plays a Smithy.
+T draws 2 Coppers and an Estate.

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dominion Advisor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Dominion Advisor</h1>
+    <p class="sub">Monte Carlo move advice for Dominion (Base set, 2nd edition) from a dominion.games log.</p>
+  </header>
+
+  <main>
+    <section class="card" id="logSection">
+      <h2>1. Paste the game log</h2>
+      <p class="hint">On dominion.games, select the whole log pane text (click in the log, Ctrl/Cmd+A, copy) and paste it here. Re-paste after each move for fresh advice.</p>
+      <textarea id="logInput" rows="10" placeholder="T starts with 7 Coppers.&#10;T starts with 3 Estates.&#10;..."></textarea>
+      <div class="row">
+        <button id="parseBtn" class="primary">Read log</button>
+        <button id="clearBtn">Clear</button>
+        <span id="parseStatus" class="muted"></span>
+      </div>
+    </section>
+
+    <section class="card hidden" id="setupSection">
+      <h2>2. Check the position</h2>
+      <div class="grid2">
+        <div>
+          <label>You are
+            <select id="meSelect"></select>
+          </label>
+          <div id="turnInfo" class="muted"></div>
+          <div id="warnings" class="warn"></div>
+        </div>
+        <div>
+          <div class="label">Kingdom <span id="kingdomCount" class="muted"></span></div>
+          <p class="hint">Cards seen in the log are ticked. Tick the rest of the 10 so unbought cards are considered.</p>
+          <div id="kingdom" class="kingdom"></div>
+        </div>
+      </div>
+
+      <h3>Your cards <span class="muted">(editable, e.g. "3 Copper, 2 Estate, 2 cards" for unknown)</span></h3>
+      <div class="zones">
+        <label>Hand <input id="zHand"></label>
+        <label>Draw pile (what you will draw) <input id="zDeck"></label>
+        <label>Known top of draw pile, top last <input id="zTop"></label>
+        <label>Discard <input id="zDiscard"></label>
+        <label>In play <input id="zPlay"></label>
+      </div>
+      <div class="row turnrow">
+        <label>Phase
+          <select id="tPhase"><option value="action">Action</option><option value="buy">Buy</option></select>
+        </label>
+        <label>Actions <input id="tActions" type="number" min="0" class="num"></label>
+        <label>Buys <input id="tBuys" type="number" min="0" class="num"></label>
+        <label>$ so far <input id="tCoins" type="number" min="0" class="num"></label>
+      </div>
+    </section>
+
+    <section class="card hidden" id="analyzeSection">
+      <h2>3. Analyze</h2>
+      <div class="row">
+        <label>Thinking time
+          <select id="timeSel">
+            <option value="3000">3 s</option>
+            <option value="8000" selected>8 s</option>
+            <option value="20000">20 s</option>
+            <option value="60000">60 s</option>
+          </select>
+        </label>
+        <button id="runBtn" class="primary">Find best move</button>
+        <button id="stopBtn" disabled>Stop</button>
+        <span id="runStatus" class="muted"></span>
+      </div>
+      <div id="recommendation" class="rec hidden"></div>
+      <table id="results" class="hidden">
+        <thead><tr><th>Move</th><th>Win chance</th><th>Avg VP margin</th><th>Games</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <div class="grid2">
+      <section class="card hidden" id="oddsSection">
+        <h2>Your next hand</h2>
+        <p class="hint">Chance each card appears in the 5 cards you draw at the end of this turn.</p>
+        <table id="odds"><thead><tr><th>Card</th><th>In draw pile</th><th>Chance</th></tr></thead><tbody></tbody></table>
+      </section>
+      <section class="card hidden" id="oppSection">
+        <h2>Opponent buying patterns</h2>
+        <p class="hint">Simulated opponents copy these buys when they have similar $ at a similar stage.</p>
+        <div id="opp"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>How it works</h2>
+      <p>The log is replayed to track every card you own and where it is: hand, draw pile, discard and play. Shuffle order is hidden, so each simulated game deals a random order of your known draw pile (cards known to be on top stay on top) and a random hand for each opponent from the cards they own.</p>
+      <p>For each candidate move (which Action to play next, or what to buy), thousands of games are played to the end. You are played by a solid heuristic bot after the move; opponents buy what they were seen buying with similar money at a similar point in the game. Moves are ranked by win chance, then by average VP margin. All candidates share the same random deals, so differences between them are mostly the move, not luck.</p>
+      <p class="muted">Base set 2nd edition only. Internal choices of a card (what Chapel trashes, what Remodel gains) are made by the bot.</p>
+    </section>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
