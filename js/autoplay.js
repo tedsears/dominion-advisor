@@ -17,7 +17,16 @@ const state = {
   thinkMs: Number(localStorage.getItem('dominion-autoplay-ms')) || 3000,
   forceBuy: null, // turn key on which we chose "no more Actions"
   lastQ: null,
+  gamesLeft: 0,          // further games to start after this one
+  recorded: new Set(),   // game ids already saved
+  decisions: [],         // this game's advisor picks
+  decisionsFor: null,    // game id the decisions belong to
 };
+const STORE = 'dominion-autoplay-games';
+const loadGames = () => { try { return JSON.parse(localStorage.getItem(STORE) || '[]'); } catch { return []; } };
+const saveGames = a => localStorage.setItem(STORE, JSON.stringify(a));
+const gameIdNow = () => { const m = ((document.querySelector('.log-line') || {}).innerText || '').match(/Game #(\d+)/); return m ? Number(m[1]) : null; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---------- game access ----------
 const game = () => {
@@ -165,20 +174,34 @@ function handleCardQuestion(G, q, name) {
   }
 }
 
+// Side buttons such as "End Actions" live outside the question tree.
+function pressGameButton(G, re) {
+  const b = (G.questionModel.gameButtons || []).find(x => re.test(x.text || ''));
+  if (b) { b.onClick(); return true; }
+  return false;
+}
+
 async function handleMainTurn(G, ls) {
   const buyQ = ls.find(q => actName(q) === 'Buy');
   const playQ = ls.find(q => actName(q) === 'Play' && q.content.elements.some(e => typeof e === 'number'));
   const autoQ = ls.find(q => q.buttons && q.buttons.some(b => /Treasure/i.test(b.text)));
-  const turnKey = (document.querySelectorAll('.log-line').length) && logText().split('\n').filter(l => /^Turn \d+/.test(l)).length;
+  const turnKey = gameIdNow() + ':' + logText().split('\n').filter(l => /^Turn \d+/.test(l)).length;
 
   const handNames = playQ ? playQ.content.elements.filter(e => typeof e === 'number').map(e => cardName(G, e)) : [];
   const playableActions = handNames.filter(isAction);
-  const overrides = state.forceBuy === turnKey || !playableActions.length ? { phase: 'buy' } : {};
+  const buyPhase = state.forceBuy === turnKey || !playableActions.length;
+  // In the buy phase, play treasures first: the buy is analysed once, with the real coins.
+  if (buyPhase && autoQ && handNames.some(isTreasure)) {
+    autoQ.answer(autoQ.content.elements.findIndex(e => !(typeof e === 'number')));
+    return;
+  }
+  const overrides = buyPhase ? { phase: 'buy' } : {};
   const { snap } = buildSnap(G, overrides);
   const s = await analyze(snap);
   if (!state.running) return;
   const best = s.rows[0];
   if (!best) return;
+  noteDecision(s, turnKey);
   if (s.kind === 'action') {
     if (best.type === 'play') {
       const i = playQ.content.elements.findIndex(e => typeof e === 'number' && cardName(G, e) === best.card);
@@ -186,23 +209,76 @@ async function handleMainTurn(G, ls) {
     }
     state.forceBuy = turnKey;
     if (autoQ) { autoQ.answer(autoQ.content.elements.findIndex(e => !(typeof e === 'number'))); return; }
+    if (pressGameButton(G, /^End Actions$/i)) return;
   }
   // Buy phase: play treasures first.
   if (autoQ && handNames.some(isTreasure)) {
     autoQ.answer(autoQ.content.elements.findIndex(e => !(typeof e === 'number')));
     return;
   }
-  if (!buyQ) return;
+  if (!buyQ) { pressGameButton(G, /^End Actions$/i); return; }
   const want = best.cards || [];
   if (!want.length) { buyQ.answerDecline(); return; }
   const i = buyQ.content.elements.findIndex(e => elName(G, e) === want[0]);
   if (i >= 0) buyQ.answer(i); else buyQ.answerDecline();
 }
 
+function noteDecision(s, turnKey) {
+  const id = gameIdNow();
+  if (state.decisionsFor !== id) { state.decisions = []; state.decisionsFor = id; }
+  state.decisions.push({
+    turn: turnKey, kind: s.kind, coins: s.coins, rollouts: s.rollouts,
+    top: s.rows.slice(0, 3).map(r => ({ move: r.label, win: +r.win.toFixed(4), margin: +r.margin.toFixed(2) })),
+  });
+}
+
+// Save the finished game once, then start the next one if back-to-back is on.
+async function onGameOver(G) {
+  const gr = G.metaGameModel && G.metaGameModel.gameResult;
+  const id = gameIdNow();
+  if (!gr || !id || gr.gameId !== id || state.recorded.has(id)) return false;
+  state.recorded.add(id);
+  const games = loadGames();
+  if (!games.some(g => g.gameId === id)) {
+    const players = [...(G.state.players || [])];
+    const nameOf = pid => { const p = players.find(x => x.playerId === pid); return p ? p.name : String(pid); };
+    let warnings = [];
+    try { warnings = [...new Set(parseLog(logText()).warnings)]; } catch (e) { warnings = ['parse error: ' + e.message]; }
+    games.push({
+      gameId: id, date: new Date().toISOString(), kingdom: kingdomOf(G).sort(),
+      me: (players.find(p => p.isMe) || {}).name,
+      result: (gr.playerResults || []).map(r => ({ name: nameOf(r.playerId), rank: r.rank, points: r.score && r.score.totalPoints, turns: r.score && r.score.usedTurns })),
+      decisions: state.decisionsFor === id ? state.decisions : [],
+      warnings, log: logText(),
+    });
+    saveGames(games);
+  }
+  updateCount();
+  if (state.gamesLeft > 0 && state.running) {
+    state.gamesLeft--; gamesInput.value = String(state.gamesLeft + 1);
+    status(`Game saved. Next game in 5 s (${state.gamesLeft} more after it).`);
+    await sleep(5000);
+    if (!state.running) return true;
+    const click = ng => { const b = [...document.querySelectorAll('button')].find(x => x.getAttribute('ng-click') === ng && x.offsetParent !== null); if (b) b.click(); return !!b; };
+    click('$ctrl.ok()');
+    await sleep(3000);
+    if (!click('$ctrl.readyClick()')) status('Could not find the Ready button. Start the next game yourself.');
+  } else {
+    status('Game over and saved. ' + (state.running ? 'Start another game when ready.' : ''));
+  }
+  return true;
+}
+
 async function tick() {
   if (!state.running || state.busy) return;
   const G = game();
   if (!G || !G.questionModel) return;
+  if (G.metaGameModel && G.metaGameModel.gameResult && G.metaGameModel.gameResult.gameId === gameIdNow()) {
+    if (state.recorded.has(gameIdNow())) return;
+    state.busy = true;
+    try { await onGameOver(G); } finally { state.busy = false; }
+    return;
+  }
   const qs = G.questionModel.openQuestions || [];
   if (!qs.length) { status(document.querySelector('.log-line') ? 'Waiting for the bot…' : 'Waiting for a game…'); return; }
   const g = guard(G);
@@ -248,7 +324,24 @@ sel.addEventListener('change', () => { state.thinkMs = Number(sel.value); localS
 const close = document.createElement('button'); close.textContent = '×'; close.style.cssText = 'margin-left:auto;padding:0 6px';
 close.addEventListener('click', () => { state.running = false; clearInterval(AP.timer); panel.remove(); });
 ctrl.append(btn, sel, close);
-panel.append(title, statusEl, rowsEl, ctrl);
+const ctrl2 = document.createElement('div'); ctrl2.style.cssText = 'margin-top:6px;display:flex;gap:6px;align-items:center';
+const gamesLabel = document.createElement('label'); gamesLabel.textContent = 'Games in a row ';
+const gamesInput = document.createElement('input'); gamesInput.type = 'number'; gamesInput.min = '1'; gamesInput.max = '100'; gamesInput.value = '1'; gamesInput.style.width = '48px';
+gamesInput.addEventListener('change', () => { state.gamesLeft = Math.max(0, Math.min(99, (parseInt(gamesInput.value, 10) || 1) - 1)); });
+gamesLabel.append(gamesInput);
+const dl = document.createElement('button'); dl.style.cssText = 'padding:2px 6px;margin-left:auto';
+dl.addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(loadGames(), null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `dominion-games-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+});
+const clr = document.createElement('button'); clr.textContent = 'Clear'; clr.style.cssText = 'padding:2px 6px';
+clr.addEventListener('click', () => { if (confirm('Delete all saved games from this browser?')) { saveGames([]); updateCount(); } });
+ctrl2.append(gamesLabel, dl, clr);
+panel.append(title, statusEl, rowsEl, ctrl, ctrl2);
+function updateCount() { const g = loadGames(); const w = g.filter(x => (x.result.find(r => r.name === x.me) || {}).rank === 1).length; dl.textContent = `Download ${g.length} game${g.length === 1 ? '' : 's'}${g.length ? ` (${w} won)` : ''}`; }
+updateCount();
 document.body.append(panel);
 function updateBtn() { btn.textContent = state.running ? 'Pause' : 'Resume'; }
 btn.addEventListener('click', () => { state.running = !state.running; updateBtn(); status(state.running ? 'Running' : 'Paused'); });

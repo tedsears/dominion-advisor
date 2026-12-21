@@ -332,7 +332,7 @@ export function parseLog(text, opts = {}) {
       case 'play': {
         for (const c of e.cards) {
           if (!e.again) {
-            const from = take(pl, c, ctxCard() === 'Vassal' ? ['discard', 'deck', 'hand'] : ['hand', 'discard', 'deck']);
+            const from = take(pl, c, ctxCard() === 'Vassal' && isAction(c) ? ['discard', 'deck', 'hand'] : ['hand', 'discard', 'deck']);
             pl.play.known.push(c);
             if (mine && T && isAction(c)) {
               const free = T.throneFree > 0 || from === 'discard' || from === 'deck';

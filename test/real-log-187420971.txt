@@ -1,0 +1,265 @@
+Game #187420971, unrated.
+Timer: Off Card Pool: level 10
+
+m starts with 3 Estates.
+m starts with 7 Coppers.
+L starts with 3 Estates.
+L starts with 7 Coppers.
+m shuffles their deck.
+L shuffles their deck.
+m draws 5 Coppers.
+L draws 5 cards.
+Turn 1 - maxishere
+m plays 5 Coppers. (+$5)
+m buys and gains a Witch.
+m draws 2 Coppers and 3 Estates.
+Turn 1 - Lord Rattington
+L plays 3 Coppers. (+$3)
+L buys and gains a Silver.
+L draws 5 cards.
+Turn 2 - maxishere
+m plays 2 Coppers. (+$2)
+m shuffles their deck.
+m draws 2 Coppers and 3 Estates.
+Turn 2 - Lord Rattington
+L plays 4 Coppers. (+$4)
+L buys and gains a Silver.
+L shuffles their deck.
+L draws 5 cards.
+Turn 3 - maxishere
+m plays 2 Coppers. (+$2)
+m draws 4 Coppers and a Witch.
+Turn 3 - Lord Rattington
+L plays 2 Silvers and 2 Coppers. (+$6)
+L buys and gains a Bandit.
+L draws 5 cards.
+Turn 4 - maxishere
+m plays a Witch.
+m shuffles their deck.
+m draws 2 Coppers.
+L gains a Curse.
+m plays 6 Coppers. (+$6)
+m buys and gains a Mine.
+m shuffles their deck.
+m draws a Copper, 3 Estates, and a Mine.
+Turn 4 - Lord Rattington
+L plays 3 Coppers. (+$3)
+L buys and gains a Silver.
+L shuffles their deck.
+L draws 5 cards.
+Turn 5 - maxishere
+m plays a Mine.
+m trashes a Copper.
+m gains a Silver.
+m plays a Silver. (+$2)
+m draws 4 Coppers and a Witch.
+Turn 5 - Lord Rattington
+L plays a Bandit.
+L gains a Gold.
+m reveals 2 Coppers.
+m discards 2 Coppers.
+L plays 3 Coppers. (+$3)
+L buys and gains a Silver.
+L draws 5 cards.
+Turn 6 - maxishere
+m plays a Witch.
+m shuffles their deck.
+m draws a Copper and a Silver.
+L gains a Curse.
+m plays a Silver and 5 Coppers. (+$7)
+m buys and gains a Gold.
+m draws a Copper, 3 Estates, and a Mine.
+Turn 6 - Lord Rattington
+L plays 3 Coppers. (+$3)
+L buys and gains a Silver.
+L draws 5 cards.
+Turn 7 - maxishere
+m plays a Mine.
+m trashes a Copper.
+m gains a Silver.
+m plays a Silver. (+$2)
+m buys and gains a Moat.
+m shuffles their deck.
+m draws 3 Coppers, a Gold, and a Moat.
+Turn 7 - Lord Rattington
+L plays 3 Silvers and a Copper. (+$7)
+L buys and gains a Council Room.
+L shuffles their deck.
+L draws 5 cards.
+Turn 8 - maxishere
+m plays 3 Coppers and a Gold. (+$6)
+m buys and gains a Gold.
+m draws 2 Coppers, a Silver, and 2 Estates.
+Turn 8 - Lord Rattington
+L plays 2 Silvers, a Copper, and a Gold. (+$8)
+L buys and gains a Province.
+L draws 5 cards.
+Turn 9 - maxishere
+m plays a Silver and 2 Coppers. (+$4)
+m buys and gains a Silver.
+m shuffles their deck.
+m draws a Copper, a Silver, an Estate, a Mine, and a Witch.
+Turn 9 - Lord Rattington
+L plays a Bandit.
+L gains a Gold.
+m reveals a Copper and an Estate.
+m discards a Copper and an Estate.
+L plays a Silver and a Copper. (+$3)
+L buys and gains a Silver.
+L draws 5 cards.
+Turn 10 - maxishere
+m plays a Witch.
+m draws a Copper and a Silver.
+L gains a Curse.
+m plays 2 Silvers and 2 Coppers. (+$6)
+m buys and gains a Gold.
+m draws a Copper, a Silver, 2 Golds, and a Moat.
+Turn 10 - Lord Rattington
+L plays a Silver and 4 Coppers. (+$6)
+L buys and gains a Gold.
+L draws 5 cards.
+Turn 11 - maxishere
+m plays a Moat.
+m draws a Copper and an Estate.
+m plays a Silver, 2 Coppers, and 2 Golds. (+$10)
+m buys and gains a Province.
+m shuffles their deck.
+m draws a Copper, a Gold, a Province, a Moat, and a Witch.
+Turn 11 - Lord Rattington
+L plays a Council Room.
+L shuffles their deck.
+L draws 4 cards.
+L gets +1 Buy.
+m draws a Gold.
+L plays 2 Silvers and 2 Coppers. (+$6)
+L buys and gains a Gold.
+L draws 5 cards.
+Turn 12 - maxishere
+m plays a Witch.
+m draws a Silver and a Gold.
+L gains a Curse.
+m plays a Silver, a Copper, and 3 Golds. (+$12)
+m buys and gains a Province.
+m draws 2 Coppers, a Silver, an Estate, and a Mine.
+Turn 12 - Lord Rattington
+L plays a Silver, a Copper, and a Gold. (+$6)
+L buys and gains a Gold.
+L draws 5 cards.
+Turn 13 - maxishere
+m plays a Mine.
+m trashes a Silver.
+m gains a Gold.
+m plays 2 Coppers and a Gold. (+$5)
+m buys and gains a Library.
+m draws 2 Coppers, a Silver, and 2 Estates.
+Turn 13 - Lord Rattington
+L plays a Silver, 2 Coppers, and a Gold. (+$7)
+L buys and gains a Council Room.
+L draws 5 cards.
+Turn 14 - maxishere
+m plays a Silver and 2 Coppers. (+$4)
+m buys and gains a Silver.
+m shuffles their deck.
+m draws a Copper, a Gold, 2 Estates, and a Witch.
+Turn 14 - Lord Rattington
+L plays a Bandit.
+L gains a Gold.
+m reveals a Gold and a Province.
+m trashes a Gold.
+m discards a Province.
+L plays a Silver, 2 Coppers, and a Gold. (+$7)
+L buys and gains a Council Room.
+L shuffles their deck.
+L draws 5 cards.
+Turn 15 - maxishere
+m plays a Witch.
+m draws a Gold and a Mine.
+L gains a Curse.
+m plays a Copper and 2 Golds. (+$7)
+m buys and gains a Gold.
+m draws 2 Coppers, a Gold, an Estate, and a Library.
+Turn 15 - Lord Rattington
+L plays 3 Silvers and a Copper. (+$7)
+L buys and gains a Gold.
+L draws 5 cards.
+Turn 16 - maxishere
+m plays a Library.
+m looks at a Copper.
+m looks at a Silver.
+m looks at a Silver.
+m plays 2 Silvers, 3 Coppers, and a Gold. (+$10)
+m buys and gains a Province.
+m shuffles their deck.
+m draws a Copper, a Silver, 2 Provinces, and a Moat.
+Turn 16 - Lord Rattington
+L plays a Council Room.
+L draws 4 cards.
+L gets +1 Buy.
+m draws a Copper.
+L plays 2 Silvers, a Copper, and a Gold. (+$8)
+L buys and gains a Province.
+L draws 5 cards.
+Turn 17 - maxishere
+m plays a Moat.
+m draws a Copper and a Mine.
+m plays a Silver and 3 Coppers. (+$5)
+m buys and gains a Duchy.
+m draws a Copper, 2 Silvers, a Gold, and an Estate.
+Turn 17 - Lord Rattington
+L plays a Council Room.
+L draws 4 cards.
+L gets +1 Buy.
+m draws an Estate.
+L plays a Silver, a Copper, and 3 Golds. (+$12)
+L buys and gains a Province.
+L buys and gains a Silver.
+L draws 5 cards.
+Turn 18 - maxishere
+m plays 2 Silvers, a Copper, and a Gold. (+$8)
+m buys and gains a Province.
+m draws 2 Golds, an Estate, a Province, and a Witch.
+Turn 18 - Lord Rattington
+L plays 3 Coppers and a Gold. (+$6)
+L buys and gains a Duchy.
+L shuffles their deck.
+L draws 5 cards.
+Turn 19 - maxishere
+m plays a Witch.
+m draws a Copper and a Library.
+L gains a Curse.
+m plays a Copper and 2 Golds. (+$7)
+m buys and gains a Duchy.
+m shuffles their deck.
+m draws a Copper, a Gold, an Estate, a Province, and a Mine.
+Turn 19 - Lord Rattington
+L plays a Copper and 2 Golds. (+$7)
+L buys and gains a Duchy.
+L draws 5 cards.
+Turn 20 - maxishere
+m plays a Mine.
+m trashes a Copper.
+m gains a Silver.
+m plays a Silver and a Gold. (+$5)
+m buys and gains a Duchy.
+m draws 2 Coppers, a Gold, an Estate, and a Province.
+Turn 20 - Lord Rattington
+L plays a Copper and a Gold. (+$4)
+L buys and gains an Estate.
+L draws 5 cards.
+Turn 21 - maxishere
+m plays 2 Coppers and a Gold. (+$5)
+m buys and gains a Duchy.
+m draws a Silver, a Gold, an Estate, a Duchy, and a Witch.
+Turn 21 - Lord Rattington
+L plays a Council Room.
+L draws 4 cards.
+L gets +1 Buy.
+m draws a Silver.
+L plays 2 Silvers, a Copper, and 2 Golds. (+$11)
+L buys and gains a Province.
+L buys and gains an Estate.
+L draws 5 cards.
+Joining game #187420179
+Joining game #187420726
+Joining game #187420971
+maxishere reconnected.
