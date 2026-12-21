@@ -29,7 +29,7 @@ export function determinize(snap, rng) {
   return players;
 }
 
-function makeGame(snap, seed) {
+export function makeGame(snap, seed) {
   const rng = mulberry32(seed);
   const players = determinize(snap, rng);
   const policies = snap.players.map((sp, i) =>
