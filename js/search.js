@@ -86,6 +86,8 @@ export function buyCombos(supply, coins, buys, maxBuys = 3) {
   return res;
 }
 
+const FREE_PLAYS = new Set(['Laboratory', 'Market', 'Festival', 'Village', 'Merchant', 'Poacher']);
+
 export function rootOptions(snap) {
   const me = snap.players[snap.me];
   const hand = me.hand.known;
@@ -93,11 +95,14 @@ export function rootOptions(snap) {
   if (t.phase !== 'buy' && t.actions > 0) {
     const acts = [...new Set(hand.filter(isAction))];
     if (acts.length) {
-      return {
-        kind: 'action',
-        options: [...acts.map(c => ({ type: 'play', card: c, label: `Play ${c}` })),
-          { type: 'endActions', label: 'Play no more Actions (go to Buy)' }],
-      };
+      // A non-terminal that only adds (Lab, Market, Festival...) is always worth playing.
+      // Rollouts can't see that: their buy heuristic spends the extra cards and coins badly,
+      // which made "go to Buy" look better than playing them.
+      const emptyPiles = Object.values(snap.supply).filter(n => n === 0).length;
+      const free = acts.some(c => FREE_PLAYS.has(c) && !(c === 'Poacher' && emptyPiles > 0));
+      const options = acts.map(c => ({ type: 'play', card: c, label: `Play ${c}` }));
+      if (!free) options.push({ type: 'endActions', label: 'Play no more Actions (go to Buy)' });
+      return { kind: 'action', options };
     }
   }
   const coins = coinsWithTreasures(hand, t);
