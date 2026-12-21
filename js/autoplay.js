@@ -50,7 +50,7 @@ function kingdomOf(G) {
 // Bot games only: every opponent shown with the site's bot marker, and the game unrated.
 function guard(G) {
   const opps = G.playerModel.opponents || [];
-  const bots = document.querySelectorAll('.player-info-top-row.bot').length;
+  const bots = document.querySelectorAll('player-info-top-row.bot').length;
   const first = (document.querySelector('.log-line') || {}).innerText || '';
   if (!opps.length) return 'No opponents found.';
   if (bots < opps.length) return 'Paused: an opponent is not a built-in bot. Auto-play only runs against bots.';
