@@ -159,7 +159,14 @@ function handleCardQuestion(G, q, name) {
     case 'HARBINGER_TOPDECK': { const c = pol.harbingerPick(g, p); return choose(q, c ? pick(G, q, [c]) : []); }
     case 'MONEYLENDER': return choose(q, pick(G, q, ['Copper']));
     case 'VASSAL': return choose(q, [0]);
-    case 'LIBRARY': return choose(q, g.actions <= 0 ? [0] : []);
+    case 'LIBRARY': {
+      // Library asks with two buttons per Action drawn: put in hand / set aside.
+      const img = q.content.elements.map(e => (e && e.imageName) || '');
+      const keep = img.findIndex(s => /put-in-hand/.test(s));
+      const skip = img.findIndex(s => /refuse/.test(s));
+      if (keep >= 0 && skip >= 0) return choose(q, [g.actions > 0 ? keep : skip]);
+      return choose(q, g.actions <= 0 ? [0] : []);
+    }
     case 'GAME_MAY_REACT_WITH': return choose(q, pick(G, q, ['Moat']));
     case 'BUREAUCRAT': return choose(q, [0]);
     case 'BANDIT': {
