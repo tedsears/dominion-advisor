@@ -86,7 +86,12 @@ export function buyCombos(supply, coins, buys, maxBuys = 3) {
   return res;
 }
 
-const FREE_PLAYS = new Set(['Laboratory', 'Market', 'Festival', 'Village', 'Merchant', 'Poacher']);
+// Base-set cards that give +Action and never cost anything to play, with the cards each
+// can take from the draw pile (Sentry looks at 2 after drawing 1; Cellar draws one per discard).
+const FREE_PLAYS = {
+  Laboratory: () => 2, Market: () => 1, Festival: () => 0, Village: () => 1, Merchant: () => 1,
+  Poacher: () => 1, Harbinger: () => 1, Sentry: () => 3, Cellar: hand => hand.length - 1,
+};
 
 export function rootOptions(snap) {
   const me = snap.players[snap.me];
@@ -103,8 +108,8 @@ export function rootOptions(snap) {
       const emptyPiles = Object.values(snap.supply).filter(n => n === 0).length;
       const drawPile = me.deck.known.length + me.deck.unknown + (me.deckTop || []).length;
       const discardSize = me.discard.known.length + me.discard.unknown;
-      const reshuffles = c => (CARDS[c].cards || 0) > drawPile && discardSize > 0;
-      const free = acts.some(c => FREE_PLAYS.has(c) && !(c === 'Poacher' && emptyPiles > 0) && !reshuffles(c));
+      const reshuffles = c => FREE_PLAYS[c](hand) > drawPile && discardSize > 0;
+      const free = acts.some(c => c in FREE_PLAYS && !(c === 'Poacher' && emptyPiles > 0) && !reshuffles(c));
       const options = acts.map(c => ({ type: 'play', card: c, label: `Play ${c}` }));
       if (!free) options.push({ type: 'endActions', label: 'Play no more Actions (go to Buy)' });
       return { kind: 'action', options };
