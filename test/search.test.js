@@ -15,12 +15,12 @@ test('Laboratory in hand with an Action left: no "go to Buy" option', () => {
   assert.deepEqual(r.options.map(o => o.label), ['Play Laboratory']);
 });
 
-test('penultimate Province rule: behind with 2 Provinces left, buy Duchy not Province', () => {
+test('last Province: not bought while it still loses', () => {
   const snap = snapOf('./real-log-187422529-t12.txt',
     ['Artisan', 'Market', 'Mine', 'Moat', 'Moneylender', 'Poacher', 'Remodel', 'Sentry', 'Smithy', 'Workshop']);
   const g = makeGame(snap, 1);
-  g.coins = 8;
-  assert.ok(g.vp(snap.me) < g.vp(1 - snap.me));
+  g.supply.Province = 1; g.coins = 8;
+  assert.ok(g.vp(snap.me) + 6 < g.vp(1 - snap.me));
   assert.equal(g.policy(snap.me).chooseBuy(g, snap.me), 'Duchy');
 });
 

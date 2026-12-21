@@ -96,15 +96,14 @@ export class HeuristicPolicy {
     const golds = count('Gold');
     const treasureMoney = owned.reduce((m, c) => m + (isTreasure(c) ? CARDS[c].coin : 0), 0);
 
-    // Penultimate Province rule: don't take the second-to-last Province while behind,
-    // and don't end the game on the last one while it still loses.
+    // Don't end the game on the last Province while it still loses. (A penultimate-Province
+    // rule was tried too: it cost 2-8% in tools/arena.mjs self-play, so it's left out.)
     let provOk = true;
-    if (prov <= 2 && g.vp) {
+    if (prov === 1 && g.vp) {
       const mine = g.vp(p);
       let opp = -Infinity;
       for (let i = 0; i < g.players.length; i++) if (i !== p) opp = Math.max(opp, g.vp(i));
-      if (prov === 2 && mine < opp) provOk = false;
-      if (prov === 1 && mine + 6 < opp) provOk = false;
+      if (mine + 6 < opp) provOk = false;
     }
     if (provOk && can('Province') && (golds > 0 || prov <= 6 || treasureMoney >= 16)) return 'Province';
     if (can('Duchy') && prov <= 4) return 'Duchy';
