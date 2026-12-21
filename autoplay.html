@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dominion Advisor auto-play</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Auto-play against dominion.games bots</h1>
+<p>Drag this link to your bookmarks bar:
+  <a id="bm" href="#">Advisor auto-play</a></p>
+<ol>
+  <li>On dominion.games, start an unrated game against a bot (Bot Game, then 1 Bot).</li>
+  <li>Click the bookmark. A small panel appears at the bottom left.</li>
+  <li>It plays Actions, treasures and buys from the advisor's top pick, and answers card choices (Chapel, Militia, Sentry and others). If it meets a choice it can't make, it says so and waits for you.</li>
+</ol>
+<p class="muted">It refuses to act in rated games or if any opponent is a person. The site's terms ban bots; this is meant only for games against the site's own AI, and it is used at your own risk. Pause or close it from the panel at any time.</p>
+</main>
+<script>
+  const url = new URL('js/autoplay.js', location.href).href;
+  document.getElementById('bm').href = "javascript:import('" + url + "?v='+Date.now()).catch(e=>alert('Auto-play failed to load: '+e.message))";
+</script>
+</body>
+</html>
