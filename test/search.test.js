@@ -48,3 +48,12 @@ test('Gardens rush: opens Workshop when Workshop and Gardens are both out', asyn
   g.pilesInGame = g.pilesInGame.filter(c => c !== 'Gardens');
   assert.notEqual(g.policy(0).chooseBuy(g, 0), 'Workshop');
 });
+
+test('Militia discard: drop the second terminal, not Copper', async () => {
+  const { HeuristicPolicy } = await import('../js/policy.js');
+  const pol = new HeuristicPolicy({ rng: () => 0.5 });
+  const g = { players: [{ hand: ['Copper', 'Copper', 'Copper', 'Militia', 'Militia'] }] };
+  assert.deepEqual(pol.discardDown(g, 0, 2).sort(), ['Copper', 'Militia']);
+  g.players[0].hand = ['Copper', 'Copper', 'Silver', 'Silver', 'Militia'];
+  assert.deepEqual(pol.discardDown(g, 0, 2), ['Copper', 'Copper']);
+});

@@ -209,9 +209,17 @@ export class HeuristicPolicy {
   librarySkip(g, p, c) { return g.actions <= 0; }
 
   discardDown(g, p, n) {
+    // Next turn has one Action (plus villages in hand), so extra terminals are dead: drop them
+    // before money. e.g. Copper x3 + Militia x2 -> discard Militia + Copper, keep $4.
     const hand = g.players[p].hand.slice();
-    hand.sort((a, b) => keepValue(a) - keepValue(b));
-    return hand.slice(0, n);
+    const villages = hand.filter(c => c === 'Village' || c === 'Festival').length;
+    const terms = hand.filter(isTerminal).sort((a, b) => keepValue(b) - keepValue(a));
+    const dead = terms.slice(1 + villages);
+    const val = new Map(hand.map(c => [c, keepValue(c)]));
+    const order = hand.map((c, i) => ({ c, v: val.get(c) }));
+    for (const d of dead) { const o = order.find(x => x.c === d && x.v === val.get(d)); if (o) o.v = -1; }
+    order.sort((a, b) => a.v - b.v);
+    return order.slice(0, n).map(x => x.c);
   }
 
   mineTrash(g, p) {
