@@ -33,3 +33,18 @@ test('Laboratory that would reshuffle the discard: the advisor decides', () => {
   const labels = rootOptions(snap).options.map(o => o.label);
   assert.deepEqual(labels, ['Play Laboratory', 'Play no more Actions (go to Buy)']);
 });
+
+test('Gardens rush: opens Workshop when Workshop and Gardens are both out', async () => {
+  const { Game, mulberry32 } = await import('../js/engine.js');
+  const { HeuristicPolicy } = await import('../js/policy.js');
+  const { initialSupply } = await import('../js/cards.js');
+  const k = ['Workshop', 'Gardens', 'Smithy', 'Market', 'Village', 'Cellar', 'Chapel', 'Moat', 'Mine', 'Militia'];
+  const rng = mulberry32(1);
+  const pl = () => ({ deck: Array(7).fill('Copper').concat(Array(3).fill('Estate')), hand: [], discard: [], play: [], aside: [] });
+  const g = new Game({ players: [pl(), pl()], supply: initialSupply(k, 2), rng, policies: [new HeuristicPolicy({ rng }), new HeuristicPolicy({ rng })] });
+  g.pilesInGame = Object.keys(g.supply);
+  g.coins = 4;
+  assert.equal(g.policy(0).chooseBuy(g, 0), 'Workshop');
+  g.pilesInGame = g.pilesInGame.filter(c => c !== 'Gardens');
+  assert.notEqual(g.policy(0).chooseBuy(g, 0), 'Workshop');
+});

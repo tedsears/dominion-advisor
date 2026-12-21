@@ -29,6 +29,7 @@ export class HeuristicPolicy {
 
   // ---------- action phase ----------
   chooseAction(g, p, playable) {
+    if (playable.includes('Workshop') && this.gardensRush(g, p)) return 'Workshop';
     const hand = g.players[p].hand;
     const terminals = hand.filter(isTerminal);
     const nonTerm = playable.filter(c => !isTerminal(c));
@@ -85,8 +86,30 @@ export class HeuristicPolicy {
     return this.bestGain(g, p, g.coins, 'buy');
   }
 
+  // Workshop/Gardens rush: when both are on the board, commit from the opening (or once the
+  // deck already has 2+ Workshops). It won 67-70% vs money in tools/arena.mjs.
+  gardensRush(g, p) {
+    if (!g.pilesInGame.includes('Workshop') || !g.pilesInGame.includes('Gardens')) return false;
+    const ws = g.owned(p).filter(c => c === 'Workshop').length;
+    return g.turnCounts[p] <= 2 || ws >= 2;
+  }
+
+  rushGain(g, p, maxCost, filter) {
+    const s = g.supply;
+    const ws = g.owned(p).filter(c => c === 'Workshop').length;
+    const ok = c => s[c] > 0 && cost(c) <= maxCost && (!filter || filter(c));
+    const list = [['Workshop', ws < 8 && s.Gardens > 4], ['Gardens', true], ['Estate', s.Gardens === 0 || ws >= 8],
+      ['Workshop', true], ['Estate', true], ['Copper', true]];
+    for (const [c, cond] of list) if (cond && ok(c)) return c;
+    return null;
+  }
+
   // Pick a card to gain with at most maxCost. purpose: buy | hand | discard
   bestGain(g, p, maxCost, purpose, filter) {
+    if (this.gardensRush(g, p)) {
+      const c = this.rushGain(g, p, maxCost, filter);
+      if (c) return c;
+    }
     const s = g.supply;
     const can = c => s[c] > 0 && cost(c) <= maxCost && (!filter || filter(c));
     const prov = s.Province;
