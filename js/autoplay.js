@@ -174,11 +174,18 @@ function handleCardQuestion(G, q, name) {
   }
 }
 
+// Side buttons such as "End Actions" live outside the question tree.
+function pressGameButton(G, re) {
+  const b = (G.questionModel.gameButtons || []).find(x => re.test(x.text || ''));
+  if (b) { b.onClick(); return true; }
+  return false;
+}
+
 async function handleMainTurn(G, ls) {
   const buyQ = ls.find(q => actName(q) === 'Buy');
   const playQ = ls.find(q => actName(q) === 'Play' && q.content.elements.some(e => typeof e === 'number'));
   const autoQ = ls.find(q => q.buttons && q.buttons.some(b => /Treasure/i.test(b.text)));
-  const turnKey = (document.querySelectorAll('.log-line').length) && logText().split('\n').filter(l => /^Turn \d+/.test(l)).length;
+  const turnKey = gameIdNow() + ':' + logText().split('\n').filter(l => /^Turn \d+/.test(l)).length;
 
   const handNames = playQ ? playQ.content.elements.filter(e => typeof e === 'number').map(e => cardName(G, e)) : [];
   const playableActions = handNames.filter(isAction);
@@ -196,13 +203,14 @@ async function handleMainTurn(G, ls) {
     }
     state.forceBuy = turnKey;
     if (autoQ) { autoQ.answer(autoQ.content.elements.findIndex(e => !(typeof e === 'number'))); return; }
+    if (pressGameButton(G, /^End Actions$/i)) return;
   }
   // Buy phase: play treasures first.
   if (autoQ && handNames.some(isTreasure)) {
     autoQ.answer(autoQ.content.elements.findIndex(e => !(typeof e === 'number')));
     return;
   }
-  if (!buyQ) return;
+  if (!buyQ) { pressGameButton(G, /^End Actions$/i); return; }
   const want = best.cards || [];
   if (!want.length) { buyQ.answerDecline(); return; }
   const i = buyQ.content.elements.findIndex(e => elName(G, e) === want[0]);
