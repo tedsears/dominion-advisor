@@ -126,6 +126,8 @@ function handleCardQuestion(G, q, name) {
     const c = pol.gainChoice(g, p, maxCost, purpose, x => offered.has(x));
     return choose(q, pick(G, q, [c || [...offered][0]]));
   };
+  // Ordering questions (e.g. Sentry putting cards back): keep the game's default order.
+  if (q.type.isOrder) { q.answerDone(); return true; }
   switch (name) {
     case 'START_GAME': return choose(q, [0]);
     case 'MILITIA': case 'POACHER': {
