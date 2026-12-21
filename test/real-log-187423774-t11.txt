@@ -1,0 +1,169 @@
+Game #187423774, unrated.
+Timer: Off Card Pool: level 10
+
+m starts with 3 Estates.
+m starts with 7 Coppers.
+L starts with 3 Estates.
+L starts with 7 Coppers.
+m shuffles their deck.
+L shuffles their deck.
+m draws 2 Coppers and 3 Estates.
+L draws 5 cards.
+Turn 1 - maxishere
+m plays 2 Coppers. (+$2)
+m draws 5 Coppers.
+Turn 1 - Lord Rattington
+L plays 3 Coppers. (+$3)
+L buys and gains a Silver.
+L draws 5 cards.
+Turn 2 - maxishere
+m plays 5 Coppers. (+$5)
+m buys and gains a Festival.
+m shuffles their deck.
+m draws 4 Coppers and an Estate.
+Turn 2 - Lord Rattington
+L plays 4 Coppers. (+$4)
+L buys and gains a Militia.
+L shuffles their deck.
+L draws 5 cards.
+Turn 3 - maxishere
+m plays 4 Coppers. (+$4)
+m buys and gains a Militia.
+m draws 2 Coppers, 2 Estates, and a Festival.
+Turn 3 - Lord Rattington
+L plays a Militia.
+L gets +$2.
+m discards 2 Estates.
+L plays 3 Coppers. (+$3)
+L buys and gains a Library.
+L draws 5 cards.
+Turn 4 - maxishere
+m plays a Festival.
+m gets +2 Actions.
+m gets +1 Buy.
+m gets +$2.
+m plays 2 Coppers. (+$2)
+m buys and gains a Poacher.
+m shuffles their deck.
+m draws 5 Coppers.
+Turn 4 - Lord Rattington
+L plays a Silver and 2 Coppers. (+$4)
+L buys and gains a Silver.
+L shuffles their deck.
+L draws 5 cards.
+Turn 5 - maxishere
+m plays 5 Coppers. (+$5)
+m buys and gains a Library.
+m draws a Copper, 2 Estates, a Festival, and a Militia.
+Turn 5 - Lord Rattington
+L plays a Library.
+L looks at a card.
+L looks at a card.
+L looks at a card.
+L plays a Silver and 4 Coppers. (+$6)
+L buys and gains a Gold.
+L draws 5 cards.
+Turn 6 - maxishere
+m plays a Festival.
+m gets +2 Actions.
+m gets +1 Buy.
+m gets +$2.
+m plays a Militia.
+m gets +$2.
+L discards a card and a Copper.
+m plays a Copper. (+$1)
+m buys and gains a Laboratory.
+m shuffles their deck.
+m draws 2 Coppers, 2 Estates, and a Poacher.
+Turn 6 - Lord Rattington
+L plays a Militia.
+L gets +$2.
+m discards 2 Estates.
+L plays a Copper. (+$1)
+L buys and gains a Silver.
+L shuffles their deck.
+L draws 5 cards.
+Turn 7 - maxishere
+m plays a Poacher.
+m draws a Militia.
+m gets +1 Action.
+m gets +$1.
+m plays a Militia.
+m gets +$2.
+L discards a card and a Copper.
+m plays 2 Coppers. (+$2)
+m buys and gains a Festival.
+m draws 3 Coppers, a Laboratory, and a Library.
+Turn 7 - Lord Rattington
+L plays a Silver and 2 Coppers. (+$4)
+L buys and gains a Poacher.
+L draws 5 cards.
+Turn 8 - maxishere
+m plays a Laboratory.
+m draws a Copper and a Festival.
+m gets +1 Action.
+m plays a Festival.
+m gets +2 Actions.
+m gets +1 Buy.
+m gets +$2.
+m plays a Library.
+m looks at an Estate.
+m looks at a Copper.
+m shuffles their deck.
+m looks at a Festival.
+m plays 5 Coppers. (+$5)
+m buys and gains a Gold.
+m draws a Copper, 2 Estates, a Militia, and a Poacher.
+Turn 8 - Lord Rattington
+L plays 2 Silvers and 2 Coppers. (+$6)
+L buys and gains a Gold.
+L draws 5 cards.
+Turn 9 - maxishere
+m plays a Poacher.
+m draws a Copper.
+m gets +1 Action.
+m gets +$1.
+m plays a Militia.
+m gets +$2.
+L discards a card and an Estate.
+m plays 2 Coppers. (+$2)
+m buys and gains a Library.
+m shuffles their deck.
+m draws a Copper, a Gold, a Festival, a Library, and a Militia.
+Turn 9 - Lord Rattington
+L plays a Library.
+L looks at a card.
+L shuffles their deck.
+L looks at a card.
+L looks at a card.
+L looks at a card.
+L looks at a card.
+L plays 2 Coppers and 2 Golds. (+$8)
+L buys and gains a Province.
+L draws 5 cards.
+Turn 10 - maxishere
+m plays a Festival.
+m gets +2 Actions.
+m gets +1 Buy.
+m gets +$2.
+m plays a Library.
+m looks at a Copper.
+m looks at an Estate.
+m looks at a Copper.
+m looks at a Copper.
+m plays a Militia.
+m gets +$2.
+L discards a card and a Copper.
+m plays 4 Coppers and a Gold. (+$7)
+m buys and gains a Gold.
+m buys and gains a Festival.
+m draws 2 Coppers, 2 Estates, and a Poacher.
+Turn 10 - Lord Rattington
+L plays 2 Silvers. (+$4)
+L buys and gains a Poacher.
+L draws 5 cards.
+Turn 11 - maxishere
+m plays a Poacher.
+m draws a Laboratory.
+m gets +1 Action.
+m gets +$1.

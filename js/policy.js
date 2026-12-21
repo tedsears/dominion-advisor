@@ -5,7 +5,7 @@ import { CARDS, isAction, isTreasure, isVictory, isTerminal, cost } from './card
 // Rough strength of kingdom cards for a generic "engine-lite / big money" bot.
 const KINGDOM_VALUE = {
   Witch: 10, Laboratory: 8, Smithy: 7, Market: 6, 'Council Room': 6, Library: 6, Sentry: 5.5,
-  Militia: 6.5, Artisan: 6, Festival: 5, Moneylender: 4.5, Bandit: 4.5, Poacher: 3.5,
+  Militia: 6.5, Artisan: 6, Festival: 5, Moneylender: 3.5, Bandit: 4.5, Poacher: 3.5,
   Chapel: 0, Village: 3.5, Merchant: 3.5, Vassal: 3.5, Bureaucrat: 3, 'Throne Room': 3,
   Harbinger: 3, Mine: 2.5, Remodel: 2.5, Workshop: 2, Cellar: 2, Moat: 2.5, Gardens: 0,
 };
@@ -29,6 +29,7 @@ export class HeuristicPolicy {
 
   // ---------- action phase ----------
   chooseAction(g, p, playable) {
+    if (playable.includes('Workshop') && this.gardensRush(g, p)) return 'Workshop';
     const hand = g.players[p].hand;
     const terminals = hand.filter(isTerminal);
     const nonTerm = playable.filter(c => !isTerminal(c));
@@ -85,8 +86,30 @@ export class HeuristicPolicy {
     return this.bestGain(g, p, g.coins, 'buy');
   }
 
+  // Workshop/Gardens rush: when both are on the board, commit from the opening (or once the
+  // deck already has 2+ Workshops). It won 67-70% vs money in tools/arena.mjs.
+  gardensRush(g, p) {
+    if (!g.pilesInGame.includes('Workshop') || !g.pilesInGame.includes('Gardens')) return false;
+    const ws = g.owned(p).filter(c => c === 'Workshop').length;
+    return g.turnCounts[p] <= 2 || ws >= 2;
+  }
+
+  rushGain(g, p, maxCost, filter) {
+    const s = g.supply;
+    const ws = g.owned(p).filter(c => c === 'Workshop').length;
+    const ok = c => s[c] > 0 && cost(c) <= maxCost && (!filter || filter(c));
+    const list = [['Workshop', ws < 8 && s.Gardens > 4], ['Gardens', true], ['Estate', s.Gardens === 0 || ws >= 8],
+      ['Workshop', true], ['Estate', true], ['Copper', true]];
+    for (const [c, cond] of list) if (cond && ok(c)) return c;
+    return null;
+  }
+
   // Pick a card to gain with at most maxCost. purpose: buy | hand | discard
   bestGain(g, p, maxCost, purpose, filter) {
+    if (this.gardensRush(g, p)) {
+      const c = this.rushGain(g, p, maxCost, filter);
+      if (c) return c;
+    }
     const s = g.supply;
     const can = c => s[c] > 0 && cost(c) <= maxCost && (!filter || filter(c));
     const prov = s.Province;
@@ -96,7 +119,16 @@ export class HeuristicPolicy {
     const golds = count('Gold');
     const treasureMoney = owned.reduce((m, c) => m + (isTreasure(c) ? CARDS[c].coin : 0), 0);
 
-    if (can('Province') && (golds > 0 || prov <= 6 || treasureMoney >= 16)) return 'Province';
+    // Don't end the game on the last Province while it still loses. (A penultimate-Province
+    // rule was tried too: it cost 2-8% in tools/arena.mjs self-play, so it's left out.)
+    let provOk = true;
+    if (prov === 1 && g.vp) {
+      const mine = g.vp(p);
+      let opp = -Infinity;
+      for (let i = 0; i < g.players.length; i++) if (i !== p) opp = Math.max(opp, g.vp(i));
+      if (mine + 6 < opp) provOk = false;
+    }
+    if (provOk && can('Province') && (golds > 0 || prov <= 6 || treasureMoney >= 16)) return 'Province';
     if (can('Duchy') && prov <= 4) return 'Duchy';
     if (can('Estate') && prov <= 2) return 'Estate';
     if (can('Gold') && maxCost >= 6) {
@@ -112,7 +144,8 @@ export class HeuristicPolicy {
     for (const c of g.pilesInGame) {
       if (!isAction(c) || !can(c)) continue;
       let v = KINGDOM_VALUE[c] ?? 2;
-      if (c === 'Chapel') v = (g.turnCounts[p] <= 2 && count('Chapel') === 0) ? 5 : -1;
+      // This rule can't play a Chapel deck well: opening Chapel lost 9% in tools/arena.mjs.
+      if (c === 'Chapel') v = -1;
       if (isTerminal(c)) {
         const allowed = Math.max(1, Math.floor(n / 12)) + villages;
         if (terminals >= allowed) v -= 6;
@@ -168,7 +201,7 @@ export class HeuristicPolicy {
 
   harbingerPick(g, p) {
     const d = g.players[p].discard;
-    let best = null, bv = 2.4;
+    let best = null, bv = 1.9; // Silver or better (arena: +2% over Gold-only)
     for (const c of d) { const v = keepValue(c); if (v > bv) { bv = v; best = c; } }
     return best;
   }
@@ -176,9 +209,17 @@ export class HeuristicPolicy {
   librarySkip(g, p, c) { return g.actions <= 0; }
 
   discardDown(g, p, n) {
+    // Next turn has one Action (plus villages in hand), so extra terminals are dead: drop them
+    // before money. e.g. Copper x3 + Militia x2 -> discard Militia + Copper, keep $4.
     const hand = g.players[p].hand.slice();
-    hand.sort((a, b) => keepValue(a) - keepValue(b));
-    return hand.slice(0, n);
+    const villages = hand.filter(c => c === 'Village' || c === 'Festival').length;
+    const terms = hand.filter(isTerminal).sort((a, b) => keepValue(b) - keepValue(a));
+    const dead = terms.slice(1 + villages);
+    const val = new Map(hand.map(c => [c, keepValue(c)]));
+    const order = hand.map((c, i) => ({ c, v: val.get(c) }));
+    for (const d of dead) { const o = order.find(x => x.c === d && x.v === val.get(d)); if (o) o.v = -1; }
+    order.sort((a, b) => a.v - b.v);
+    return order.slice(0, n).map(x => x.c);
   }
 
   mineTrash(g, p) {

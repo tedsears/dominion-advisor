@@ -86,6 +86,15 @@ export function buyCombos(supply, coins, buys, maxBuys = 3) {
   return res;
 }
 
+// Base-set cards that never cost anything to play (the +Action ones and the pure-gain attacks), with the cards each
+// can take from the draw pile (Sentry looks at 2 after drawing 1; Cellar draws one per discard).
+const FREE_PLAYS = {
+  Laboratory: () => 2, Market: () => 1, Festival: () => 0, Village: () => 1, Merchant: () => 1,
+  Poacher: () => 1, Harbinger: () => 1, Sentry: () => 3, Cellar: hand => hand.length - 1,
+  // Terminal attacks that only add: +$2/+2 cards/Gold or Silver, and hurt the opponent.
+  Militia: () => 0, Witch: () => 2, Bandit: () => 0, Bureaucrat: () => 0,
+};
+
 export function rootOptions(snap) {
   const me = snap.players[snap.me];
   const hand = me.hand.known;
@@ -93,11 +102,19 @@ export function rootOptions(snap) {
   if (t.phase !== 'buy' && t.actions > 0) {
     const acts = [...new Set(hand.filter(isAction))];
     if (acts.length) {
-      return {
-        kind: 'action',
-        options: [...acts.map(c => ({ type: 'play', card: c, label: `Play ${c}` })),
-          { type: 'endActions', label: 'Play no more Actions (go to Buy)' }],
-      };
+      // A non-terminal that only adds (Lab, Market, Festival...) is normally always worth playing.
+      // Rollouts can't see that: their buy heuristic spends the extra cards and coins badly,
+      // which made "go to Buy" look better than playing them.
+      // Exceptions, left to the rollouts: Poacher with an empty pile (it discards), and any
+      // draw that would reshuffle the discard now, leaving this turn's played cards out.
+      const emptyPiles = Object.values(snap.supply).filter(n => n === 0).length;
+      const drawPile = me.deck.known.length + me.deck.unknown + (me.deckTop || []).length;
+      const discardSize = me.discard.known.length + me.discard.unknown;
+      const reshuffles = c => FREE_PLAYS[c](hand) > drawPile && discardSize > 0;
+      const free = acts.some(c => c in FREE_PLAYS && !(c === 'Poacher' && emptyPiles > 0) && !reshuffles(c));
+      const options = acts.map(c => ({ type: 'play', card: c, label: `Play ${c}` }));
+      if (!free) options.push({ type: 'endActions', label: 'Play no more Actions (go to Buy)' });
+      return { kind: 'action', options };
     }
   }
   const coins = coinsWithTreasures(hand, t);
@@ -187,4 +204,55 @@ export function nextHandOdds(snap, samples = 3000) {
     for (const c of seen) tally[c] = (tally[c] || 0) + 1;
   }
   return Object.entries(tally).map(([c, n]) => ({ card: c, p: n / samples })).sort((a, b) => b.p - a.p);
+}
+
+// Unique ways to pick n cards from a hand (as sorted name lists).
+export function discardSets(hand, n) {
+  const out = new Map();
+  const rec = (start, pick) => {
+    if (pick.length === n) { const k = pick.map(i => hand[i]).sort(); out.set(k.join('|'), k); return; }
+    for (let i = start; i < hand.length; i++) rec(i + 1, [...pick, i]);
+  };
+  rec(0, []);
+  return [...out.values()];
+}
+
+function discardRollout(snap, cards, seed) {
+  const g = makeGame(snap, seed);
+  const me = snap.me;
+  const pl = g.players[me];
+  for (const c of cards) {
+    const i = pl.hand.indexOf(c);
+    if (i >= 0) { pl.hand.splice(i, 1); pl.discard.push(c); }
+  }
+  if (g.current === me) g.finishTurn(); // Poacher: finish my own turn
+  g.runToEnd();
+  return g.result(me);
+}
+
+// Searched discard (Militia, Poacher): each way to discard n cards from my hand, scored by rollouts.
+export class DiscardAnalyzer {
+  constructor(snap, n, seed = 12345) {
+    this.snap = snap;
+    const hand = snap.players[snap.me].hand.known;
+    this.stats = discardSets(hand, Math.min(n, hand.length))
+      .map(cards => ({ type: 'discard', cards, label: 'Discard ' + (cards.join(' + ') || 'nothing'), n: 0, w: 0, w2: 0, m: 0, m2: 0 }));
+    this.i = 0;
+    this.seed = seed;
+  }
+  step(ms) {
+    const end = Date.now() + ms;
+    while (Date.now() < end) {
+      const seed = (this.seed + this.i * 7919) >>> 0;
+      for (const s of this.stats) {
+        const r = discardRollout(this.snap, s.cards, seed);
+        s.n++; s.w += r.win; s.w2 += r.win * r.win; s.m += r.margin; s.m2 += r.margin * r.margin;
+      }
+      this.i++;
+    }
+    return this.summary();
+  }
+  summary() {
+    return { ...Analyzer.prototype.summary.call({ stats: this.stats, i: this.i, root: { kind: 'discard' } }) };
+  }
 }

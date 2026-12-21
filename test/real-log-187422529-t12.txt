@@ -1,0 +1,146 @@
+Game #187422529, unrated.
+Timer: Off Card Pool: level 10
+
+m starts with 3 Estates.
+m starts with 7 Coppers.
+L starts with 3 Estates.
+L starts with 7 Coppers.
+m shuffles their deck.
+L shuffles their deck.
+m draws 4 Coppers and an Estate.
+L draws 5 cards.
+Turn 1 - maxishere
+m plays 4 Coppers. (+$4)
+m buys and gains a Smithy.
+m draws 3 Coppers and 2 Estates.
+Turn 1 - Lord Rattington
+L plays 4 Coppers. (+$4)
+L buys and gains a Silver.
+L draws 5 cards.
+Turn 2 - maxishere
+m plays 3 Coppers. (+$3)
+m buys and gains a Silver.
+m shuffles their deck.
+m draws 3 Coppers and 2 Estates.
+Turn 2 - Lord Rattington
+L plays 3 Coppers. (+$3)
+L buys and gains a Silver.
+L shuffles their deck.
+L draws 5 cards.
+Turn 3 - maxishere
+m plays 3 Coppers. (+$3)
+m buys and gains a Silver.
+m draws 2 Coppers, a Silver, an Estate, and a Smithy.
+Turn 3 - Lord Rattington
+L plays a Silver and 4 Coppers. (+$6)
+L buys and gains a Gold.
+L draws 5 cards.
+Turn 4 - maxishere
+m plays a Smithy.
+m shuffles their deck.
+m draws 2 Coppers and an Estate.
+m plays a Silver and 4 Coppers. (+$6)
+m buys and gains a Gold.
+m draws 3 Coppers, a Silver, and an Estate.
+Turn 4 - Lord Rattington
+L plays a Silver and 2 Coppers. (+$4)
+L buys and gains a Smithy.
+L shuffles their deck.
+L draws 5 cards.
+Turn 5 - maxishere
+m plays a Silver and 3 Coppers. (+$5)
+m buys and gains a Market.
+m shuffles their deck.
+m draws 2 Coppers, a Silver, an Estate, and a Smithy.
+Turn 5 - Lord Rattington
+L plays 3 Coppers. (+$3)
+L buys and gains a Silver.
+L draws 5 cards.
+Turn 6 - maxishere
+m plays a Smithy.
+m draws 2 Coppers and a Gold.
+m plays a Silver, 4 Coppers, and a Gold. (+$9)
+m buys and gains a Gold.
+m draws 2 Coppers, 2 Estates, and a Market.
+Turn 6 - Lord Rattington
+L plays a Silver and 3 Coppers. (+$5)
+L buys and gains a Smithy.
+L shuffles their deck.
+L draws 5 cards.
+Turn 7 - maxishere
+m plays a Market.
+m draws a Copper.
+m gets +1 Action.
+m gets +1 Buy.
+m gets +$1.
+m plays 3 Coppers. (+$3)
+m buys and gains a Poacher.
+m shuffles their deck.
+m draws 2 Coppers, a Silver, and 2 Golds.
+Turn 7 - Lord Rattington
+L plays a Smithy.
+L draws 3 cards.
+L plays a Silver, 3 Coppers, and a Gold. (+$8)
+L buys and gains a Province.
+L draws 5 cards.
+Turn 8 - maxishere
+m plays a Silver, 2 Coppers, and 2 Golds. (+$10)
+m buys and gains a Province.
+m draws 3 Coppers, an Estate, and a Smithy.
+Turn 8 - Lord Rattington
+L plays a Smithy.
+L draws 3 cards.
+L plays 2 Silvers and 4 Coppers. (+$8)
+L buys and gains a Province.
+L shuffles their deck.
+L draws 5 cards.
+Turn 9 - maxishere
+m plays a Smithy.
+m draws 2 Coppers and an Estate.
+m plays 5 Coppers. (+$5)
+m buys and gains a Market.
+m shuffles their deck.
+m draws a Silver, 2 Estates, a Market, and a Poacher.
+Turn 9 - Lord Rattington
+L plays 3 Coppers. (+$3)
+L buys and gains a Silver.
+L draws 5 cards.
+Turn 10 - maxishere
+m plays a Market.
+m draws a Copper.
+m gets +1 Action.
+m gets +1 Buy.
+m gets +$1.
+m plays a Poacher.
+m draws a Copper.
+m gets +1 Action.
+m gets +$1.
+m plays a Silver and 2 Coppers. (+$4)
+m buys and gains a Gold.
+m draws a Copper, a Gold, an Estate, a Province, and a Smithy.
+Turn 10 - Lord Rattington
+L plays a Smithy.
+L draws 3 cards.
+L plays a Silver, 3 Coppers, and a Gold. (+$8)
+L buys and gains a Province.
+L draws 5 cards.
+Turn 11 - maxishere
+m plays a Smithy.
+m draws 2 Coppers and a Silver.
+m plays a Silver, 3 Coppers, and a Gold. (+$8)
+m buys and gains a Province.
+m shuffles their deck.
+m draws 3 Coppers, a Gold, and a Market.
+Turn 11 - Lord Rattington
+L plays a Smithy.
+L shuffles their deck.
+L draws 3 cards.
+L plays 3 Silvers and 2 Coppers. (+$8)
+L buys and gains a Province.
+L draws 5 cards.
+Turn 12 - maxishere
+m plays a Market.
+m draws a Market.
+m gets +1 Action.
+m gets +1 Buy.
+m gets +$1.
