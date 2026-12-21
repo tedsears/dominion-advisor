@@ -95,11 +95,16 @@ export function rootOptions(snap) {
   if (t.phase !== 'buy' && t.actions > 0) {
     const acts = [...new Set(hand.filter(isAction))];
     if (acts.length) {
-      // A non-terminal that only adds (Lab, Market, Festival...) is always worth playing.
+      // A non-terminal that only adds (Lab, Market, Festival...) is normally always worth playing.
       // Rollouts can't see that: their buy heuristic spends the extra cards and coins badly,
       // which made "go to Buy" look better than playing them.
+      // Exceptions, left to the rollouts: Poacher with an empty pile (it discards), and any
+      // draw that would reshuffle the discard now, leaving this turn's played cards out.
       const emptyPiles = Object.values(snap.supply).filter(n => n === 0).length;
-      const free = acts.some(c => FREE_PLAYS.has(c) && !(c === 'Poacher' && emptyPiles > 0));
+      const drawPile = me.deck.known.length + me.deck.unknown + (me.deckTop || []).length;
+      const discardSize = me.discard.known.length + me.discard.unknown;
+      const reshuffles = c => (CARDS[c].cards || 0) > drawPile && discardSize > 0;
+      const free = acts.some(c => FREE_PLAYS.has(c) && !(c === 'Poacher' && emptyPiles > 0) && !reshuffles(c));
       const options = acts.map(c => ({ type: 'play', card: c, label: `Play ${c}` }));
       if (!free) options.push({ type: 'endActions', label: 'Play no more Actions (go to Buy)' });
       return { kind: 'action', options };

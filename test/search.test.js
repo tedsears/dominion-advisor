@@ -23,3 +23,13 @@ test('penultimate Province rule: behind with 2 Provinces left, buy Duchy not Pro
   assert.ok(g.vp(snap.me) < g.vp(1 - snap.me));
   assert.equal(g.policy(snap.me).chooseBuy(g, snap.me), 'Duchy');
 });
+
+test('Laboratory that would reshuffle the discard: the advisor decides', () => {
+  const snap = snapOf('./real-log-187423774-t11.txt',
+    ['Artisan', 'Festival', 'Harbinger', 'Laboratory', 'Library', 'Militia', 'Mine', 'Poacher', 'Remodel', 'Throne Room']);
+  const me = snap.players[snap.me];
+  me.discard.known.push(...me.deck.known); me.discard.unknown += me.deck.unknown + 1;
+  me.deck = { known: [], unknown: 1 }; me.deckTop = [];
+  const labels = rootOptions(snap).options.map(o => o.label);
+  assert.deepEqual(labels, ['Play Laboratory', 'Play no more Actions (go to Buy)']);
+});
