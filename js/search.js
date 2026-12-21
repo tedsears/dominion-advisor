@@ -205,3 +205,54 @@ export function nextHandOdds(snap, samples = 3000) {
   }
   return Object.entries(tally).map(([c, n]) => ({ card: c, p: n / samples })).sort((a, b) => b.p - a.p);
 }
+
+// Unique ways to pick n cards from a hand (as sorted name lists).
+export function discardSets(hand, n) {
+  const out = new Map();
+  const rec = (start, pick) => {
+    if (pick.length === n) { const k = pick.map(i => hand[i]).sort(); out.set(k.join('|'), k); return; }
+    for (let i = start; i < hand.length; i++) rec(i + 1, [...pick, i]);
+  };
+  rec(0, []);
+  return [...out.values()];
+}
+
+function discardRollout(snap, cards, seed) {
+  const g = makeGame(snap, seed);
+  const me = snap.me;
+  const pl = g.players[me];
+  for (const c of cards) {
+    const i = pl.hand.indexOf(c);
+    if (i >= 0) { pl.hand.splice(i, 1); pl.discard.push(c); }
+  }
+  if (g.current === me) g.finishTurn(); // Poacher: finish my own turn
+  g.runToEnd();
+  return g.result(me);
+}
+
+// Searched discard (Militia, Poacher): each way to discard n cards from my hand, scored by rollouts.
+export class DiscardAnalyzer {
+  constructor(snap, n, seed = 12345) {
+    this.snap = snap;
+    const hand = snap.players[snap.me].hand.known;
+    this.stats = discardSets(hand, Math.min(n, hand.length))
+      .map(cards => ({ type: 'discard', cards, label: 'Discard ' + (cards.join(' + ') || 'nothing'), n: 0, w: 0, w2: 0, m: 0, m2: 0 }));
+    this.i = 0;
+    this.seed = seed;
+  }
+  step(ms) {
+    const end = Date.now() + ms;
+    while (Date.now() < end) {
+      const seed = (this.seed + this.i * 7919) >>> 0;
+      for (const s of this.stats) {
+        const r = discardRollout(this.snap, s.cards, seed);
+        s.n++; s.w += r.win; s.w2 += r.win * r.win; s.m += r.margin; s.m2 += r.margin * r.margin;
+      }
+      this.i++;
+    }
+    return this.summary();
+  }
+  summary() {
+    return { ...Analyzer.prototype.summary.call({ stats: this.stats, i: this.i, root: { kind: 'discard' } }) };
+  }
+}

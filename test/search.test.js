@@ -64,3 +64,15 @@ test('Militia with an Action left is always played (no "go to Buy" option)', () 
   snap.players[snap.me].hand.known = ['Gold', 'Estate', 'Copper', 'Militia'];
   assert.deepEqual(rootOptions(snap).options.map(o => o.label), ['Play Militia']);
 });
+
+test('searched discard: Copper x3 + Militia x2 vs Militia keeps Copper', async () => {
+  const { DiscardAnalyzer, discardSets } = await import('../js/search.js');
+  assert.equal(discardSets(['Copper', 'Copper', 'Copper', 'Militia', 'Militia'], 2).length, 3);
+  const snap = snapOf('./real-log-187423774-t11.txt',
+    ['Artisan', 'Festival', 'Harbinger', 'Laboratory', 'Library', 'Militia', 'Mine', 'Poacher', 'Remodel', 'Throne Room']);
+  const me = snap.players[snap.me];
+  me.hand.known = ['Copper', 'Copper', 'Copper', 'Militia', 'Militia'];
+  snap.current = 1 - snap.me; snap.turn = { actions: 0, buys: 1, coins: 2, merchants: 0, silverPlayed: false, phase: 'buy' };
+  const s = new DiscardAnalyzer(snap, 2, 3).step(1500);
+  assert.equal(s.rows[0].label, 'Discard Copper + Militia');
+});

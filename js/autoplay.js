@@ -4,7 +4,7 @@
 // It refuses to act in rated games or when any opponent is a person.
 
 import { parseLog, toSnapshot } from './parser.js';
-import { Analyzer, makeGame } from './search.js';
+import { Analyzer, DiscardAnalyzer, makeGame } from './search.js';
 import { KINGDOM_CARDS, CARDS, isAction, isTreasure, cost } from './cards.js';
 
 const AP = window.__dominionAutoplay || (window.__dominionAutoplay = {});
@@ -125,6 +125,24 @@ function pick(G, q, names) {
   return out;
 }
 
+// Discard to Militia / for Poacher: simulate each way to discard and pick the best.
+async function searchedDiscard(G, q, hand, n) {
+  const { snap } = buildSnap(G);
+  snap.players[snap.me].hand = { known: hand.slice(), unknown: 0 };
+  const a = new DiscardAnalyzer(snap, n, (Math.random() * 1e9) | 0);
+  const end = Date.now() + Math.min(state.thinkMs, 5000);
+  let s;
+  do {
+    s = a.step(120);
+    show(s, false);
+    await new Promise(r => setTimeout(r, 0));
+  } while (Date.now() < end && state.running);
+  show(s, true);
+  if (!state.running || !s.rows.length) return true;
+  noteDecision(s, gameIdNow() + ':discard');
+  return choose(q, pick(G, q, s.rows[0].cards));
+}
+
 function handleCardQuestion(G, q, name) {
   const els = q.content.elements.map(e => elName(G, e));
   const { g, p, pol } = policyView(G);
@@ -139,11 +157,7 @@ function handleCardQuestion(G, q, name) {
   if (q.type.isOrder) { q.answerDone(); return true; }
   switch (name) {
     case 'START_GAME': return choose(q, [0]);
-    case 'MILITIA': case 'POACHER': {
-      const n = q.min || q.max;
-      g.players[p].hand = els.filter(Boolean);
-      return choose(q, pick(G, q, pol.discardDown(g, p, n)));
-    }
+    case 'MILITIA': case 'POACHER': return searchedDiscard(G, q, els.filter(Boolean), q.min || q.max);
     case 'CELLAR': return choose(q, pick(G, q, pol.cellarDiscards(g, p)).slice(0, q.max));
     case 'CHAPEL': return choose(q, pick(G, q, pol.chapelTrash(g, p)).slice(0, q.max));
     case 'THRONE_ROOM': {
@@ -303,7 +317,7 @@ async function tick() {
     else {
       const q = ls[0];
       const name = names[0];
-      const done = handleCardQuestion(G, q, name);
+      const done = await handleCardQuestion(G, q, name);
       if (done === null) {
         status(`Your choice needed (${name || 'unknown question'}). Answer it, and auto-play continues.`);
         if (state.lastQ !== q) { state.lastQ = q; try { new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=').play(); } catch {} }
@@ -360,7 +374,7 @@ updateBtn();
 
 function status(t) { statusEl.textContent = t; }
 function show(s, done) {
-  const head = s.kind === 'buy' ? `Buy with $${s.coins}` : 'Action';
+  const head = s.kind === 'buy' ? `Buy with $${s.coins}` : s.kind === 'discard' ? 'Discard' : 'Action';
   status(`${head}: ${s.rows[0] ? s.rows[0].label : '…'}${done ? '' : ' (thinking)'}`);
   rowsEl.textContent = s.rows.slice(0, 3).map(r => `${(r.win * 100).toFixed(1).padStart(5)}%  ${r.label}`).join('\n');
 }
