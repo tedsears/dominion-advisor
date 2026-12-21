@@ -168,6 +168,10 @@ function handleCardQuestion(G, q, name) {
       return choose(q, g.actions <= 0 ? [0] : []);
     }
     case 'GAME_MAY_REACT_WITH': return choose(q, pick(G, q, ['Moat']));
+    case 'GAME_MAY_RESOLVE_ABILITY':
+      // Moat's reaction to an Attack can also arrive as a single "Moat" ability button.
+      if (actName(q) === 'React' && (q.buttons || []).some(b => /Moat/.test(b.text || ''))) return choose(q, [0]);
+      return null;
     case 'BUREAUCRAT': return choose(q, [0]);
     case 'BANDIT': {
       const order = ['Silver', 'Gold'];
