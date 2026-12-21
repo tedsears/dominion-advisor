@@ -21,3 +21,7 @@ Monte Carlo move advice for Dominion (Base set, 2nd edition) from a [dominion.ga
 
 Plain ES modules, no build step. `npm test` runs the parser and search tests with Node 18+.
 Serve locally with `python3 -m http.server` and open http://localhost:8000.
+
+## Auto-play against the site's bots
+
+`autoplay.html` gives a bookmarklet that runs the advisor on the dominion.games game page and makes the moves itself. It acts only in unrated games where every opponent is a built-in bot, and pauses for any choice it doesn't know how to make. The site's terms ban bots, so it is for bot games only and at your own risk.
