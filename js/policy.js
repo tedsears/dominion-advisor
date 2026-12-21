@@ -201,7 +201,7 @@ export class HeuristicPolicy {
 
   harbingerPick(g, p) {
     const d = g.players[p].discard;
-    let best = null, bv = 2.4;
+    let best = null, bv = 1.9; // Silver or better (arena: +2% over Gold-only)
     for (const c of d) { const v = keepValue(c); if (v > bv) { bv = v; best = c; } }
     return best;
   }
