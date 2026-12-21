@@ -86,3 +86,13 @@ test('kingdom from pasted text', () => {
     ['Chapel', 'Council Room', 'Laboratory', 'Mine', 'Throne Room'].sort());
   assert.deepEqual(kingdomFromText('Gardens Poacher Vassal Bureaucrat Merchant').length, 5);
 });
+
+test('real logs from auto-play: no tracking warnings (Vassal, Sentry, Library, Bandit, Witch)', () => {
+  for (const id of [187420726, 187420971]) {
+    const lines = readFileSync(new URL(`./real-log-${id}.txt`, import.meta.url), 'utf8').split('\n');
+    for (let n = 1; n <= lines.length; n++) {
+      const p = parseLog(lines.slice(0, n).join('\n'));
+      assert.deepEqual(p.warnings, [], `game ${id} after line ${n}: ${lines[n - 1]}`);
+    }
+  }
+});

@@ -189,7 +189,13 @@ async function handleMainTurn(G, ls) {
 
   const handNames = playQ ? playQ.content.elements.filter(e => typeof e === 'number').map(e => cardName(G, e)) : [];
   const playableActions = handNames.filter(isAction);
-  const overrides = state.forceBuy === turnKey || !playableActions.length ? { phase: 'buy' } : {};
+  const buyPhase = state.forceBuy === turnKey || !playableActions.length;
+  // In the buy phase, play treasures first: the buy is analysed once, with the real coins.
+  if (buyPhase && autoQ && handNames.some(isTreasure)) {
+    autoQ.answer(autoQ.content.elements.findIndex(e => !(typeof e === 'number')));
+    return;
+  }
+  const overrides = buyPhase ? { phase: 'buy' } : {};
   const { snap } = buildSnap(G, overrides);
   const s = await analyze(snap);
   if (!state.running) return;
