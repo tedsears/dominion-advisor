@@ -1,4 +1,4 @@
-import { parseLog, toSnapshot, parseCardList } from './parser.js';
+import { parseLog, toSnapshot, parseCardList, kingdomFromText } from './parser.js';
 import { nextHandOdds } from './search.js';
 import { KINGDOM_CARDS, CARDS } from './cards.js';
 
@@ -27,15 +27,35 @@ function selectedKingdom() {
   return [...document.querySelectorAll('#kingdom input:checked')].map(i => i.value);
 }
 
+// Kingdom ticks are remembered per game (from the log's "Game #N" line).
+function gameKey() {
+  const m = $('logInput').value.match(/Game #(\d+)/);
+  return m ? 'dominion-advisor-kingdom-' + m[1] : null;
+}
+function saveKingdom() {
+  const k = gameKey();
+  if (k) localStorage.setItem(k, JSON.stringify(selectedKingdom()));
+}
+function storedKingdom() {
+  const k = gameKey();
+  try { return k ? JSON.parse(localStorage.getItem(k) || '[]') : []; } catch { return []; }
+}
+function applyKingdomPaste() {
+  const names = new Set(kingdomFromText($('kingdomPaste').value));
+  for (const i of document.querySelectorAll('#kingdom input')) if (names.has(i.value)) i.checked = true;
+  updateKingdomCount();
+  saveKingdom();
+}
+
 function renderKingdom(seen) {
   const box = $('kingdom');
-  const prev = new Set(selectedKingdom());
+  const prev = new Set([...selectedKingdom(), ...storedKingdom()]);
   box.innerHTML = '';
   for (const c of KINGDOM_CARDS) {
     const l = document.createElement('label');
     const i = document.createElement('input');
     i.type = 'checkbox'; i.value = c; i.checked = seen.includes(c) || prev.has(c);
-    i.onchange = updateKingdomCount;
+    i.onchange = () => { updateKingdomCount(); saveKingdom(); };
     l.append(i, document.createTextNode(`${c} ($${CARDS[c].cost})`));
     if (seen.includes(c)) l.classList.add('seen');
     box.append(l);
@@ -141,6 +161,7 @@ function doParse() {
   sel.innerHTML = parsed.order.map(n => `<option>${esc(n)}</option>`).join('');
   sel.value = parsed.order.includes(prevMe) ? prevMe : parsed.me;
   renderKingdom(parsed.kingdom);
+  if ($('kingdomPaste').value.trim()) applyKingdomPaste(); else saveKingdom();
   fillPosition();
   $('warnings').textContent = parsed.warnings.length
     ? 'Tracking warnings (check the zones below):\n' + [...new Set(parsed.warnings)].slice(0, 6).join('\n') : '';
@@ -199,6 +220,7 @@ function finish() { $('runBtn').disabled = false; $('stopBtn').disabled = true; 
 $('parseBtn').onclick = doParse;
 $('clearBtn').onclick = () => { $('logInput').value = ''; localStorage.removeItem('dominion-advisor-log'); };
 $('runBtn').onclick = run;
+$('kingdomPaste').oninput = applyKingdomPaste;
 $('stopBtn').onclick = () => worker && worker.postMessage({ type: 'stop' });
 $('meSelect').onchange = () => { localStorage.setItem('dominion-advisor-me', currentMe()); fillPosition(); try { renderOdds(buildSnapshot()); } catch (e) {} };
 

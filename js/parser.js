@@ -46,6 +46,14 @@ export function parseCardList(text) {
   return { cards, hidden };
 }
 
+// Tick every kingdom card named anywhere in pasted text (any separators, plurals ok).
+export function kingdomFromText(text) {
+  const t = ' ' + text.toLowerCase().replace(/[^a-z]+/g, ' ') + ' ';
+  return KINGDOM_CARDS.filter(c => {
+    const n = c.toLowerCase();
+    return [n, n + 's', n.replace(/y$/, 'ies')].some(f => t.includes(' ' + f + ' '));
+  });
+}
 // ---------- line classification ----------
 const TURN_RE = /^Turn\s+(\d+)\s*[-–—:]\s*(.+?)\s*$/i;
 
@@ -213,7 +221,8 @@ export function parseLog(text, opts = {}) {
     }
   };
 
-  // Remove card from first zone in list that has it (known first across all, then unknown).
+  // Remove card from the first zone in the list that can hold it: a known copy there,
+  // else a hidden card there (an opponent's hand is mostly hidden).
   const take = (pl, card, zonesOrder) => {
     for (const zn of zonesOrder) {
       if (zn === 'deck') {
@@ -223,9 +232,6 @@ export function parseLog(text, opts = {}) {
       const z = pl[zn];
       const i = z.known.lastIndexOf(card);
       if (i >= 0) { z.known.splice(i, 1); return zn; }
-    }
-    for (const zn of zonesOrder) {
-      const z = pl[zn];
       if (z.unknown > 0) { z.unknown--; return zn; }
     }
     // Fallback: anywhere.
@@ -235,6 +241,28 @@ export function parseLog(text, opts = {}) {
     }
     warnings.push(`${pl.name}: could not locate ${card}`);
     return null;
+  };
+
+  // A hidden card that turned out to be X means one copy of X believed known elsewhere
+  // is really unaccounted for: turn surplus known copies back into hidden cards.
+  const reconcile = (pl) => {
+    const known = {};
+    const count = arr => { for (const c of arr) known[c] = (known[c] || 0) + 1; };
+    count(pl.deckTop);
+    for (const zn of ['deck', 'hand', 'discard', 'play', 'aside']) count(pl[zn].known);
+    for (const c of Object.keys(known)) {
+      let extra = known[c] - (pl.owned[c] || 0);
+      for (const zn of ['deck', 'discard']) {
+        while (extra > 0) {
+          const i = pl[zn].known.lastIndexOf(c);
+          if (i < 0) break;
+          pl[zn].known.splice(i, 1); pl[zn].unknown++; extra--;
+        }
+      }
+      if (extra > 0 && pl.deckTop.includes(c)) {
+        pl.deck.unknown += pl.deckTop.length; pl.deckTop = [];
+      }
+    }
   };
 
   const drawKnown = (pl, card) => {
@@ -379,6 +407,7 @@ export function parseLog(text, opts = {}) {
         break;
       default: break;
     }
+    if (pl.deck.unknown + pl.hand.unknown + pl.discard.unknown > 0) reconcile(pl);
 
     if (e.type === 'play' && mine && T) {
       const last = e.cards[e.cards.length - 1];

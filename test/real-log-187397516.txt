@@ -1,0 +1,221 @@
+Game #187397516, unrated.
+Timer: Off Card Pool: level 10
+
+L starts with 3 Estates.
+L starts with 7 Coppers.
+m starts with 3 Estates.
+m starts with 7 Coppers.
+L shuffles their deck.
+m shuffles their deck.
+L draws 5 cards.
+m draws 4 Coppers and an Estate.
+Turn 1 - Lord Rattington
+L plays 3 Coppers. (+$3)
+L buys and gains a Chapel.
+L draws 5 cards.
+Turn 1 - maxishere
+m plays 4 Coppers. (+$4)
+m buys and gains a Bureaucrat.
+m draws 3 Coppers and 2 Estates.
+Turn 2 - Lord Rattington
+L plays 4 Coppers. (+$4)
+L buys and gains a Silver.
+L shuffles their deck.
+L draws 5 cards.
+Turn 2 - maxishere
+m plays 3 Coppers. (+$3)
+m buys and gains a Silver.
+m shuffles their deck.
+m draws 3 Coppers and 2 Estates.
+Turn 3 - Lord Rattington
+L plays a Chapel.
+L trashes 2 Coppers and an Estate.
+L plays a Silver. (+$2)
+L draws 5 cards.
+Turn 3 - maxishere
+m plays 3 Coppers. (+$3)
+m buys and gains a Merchant.
+m draws 2 Coppers, a Silver, an Estate, and a Bureaucrat.
+Turn 4 - Lord Rattington
+L plays 3 Coppers. (+$3)
+L buys and gains a Merchant.
+L shuffles their deck.
+L draws 5 cards.
+Turn 4 - maxishere
+m plays a Bureaucrat.
+m gains a Silver.
+L reveals their hand: 3 Coppers, a Silver, and a Merchant.
+m plays 2 Coppers and a Silver. (+$4)
+m buys and gains a Poacher.
+m shuffles their deck.
+m draws 4 Coppers and a Silver.
+Turn 5 - Lord Rattington
+L plays a Merchant.
+L draws a card.
+L gets +1 Action.
+L plays a Silver. (+$2)
+L gets +$1. (Merchant)
+L plays 4 Coppers. (+$4)
+L buys and gains a Council Room.
+L shuffles their deck.
+L draws 5 cards.
+Turn 5 - maxishere
+m plays 4 Coppers and a Silver. (+$6)
+m buys and gains a Gold.
+m draws 2 Coppers and 3 Estates.
+Turn 6 - Lord Rattington
+L plays a Chapel.
+L trashes 2 Coppers and 2 Estates.
+L draws 5 cards.
+Turn 6 - maxishere
+m draws a Copper, a Silver, a Bureaucrat, a Merchant, and a Poacher.
+Turn 7 - Lord Rattington
+L plays a Council Room.
+L shuffles their deck.
+L draws 2 cards.
+L gets +1 Buy.
+m shuffles their deck.
+m draws a Copper.
+L plays 3 Coppers and a Silver. (+$5)
+L buys and gains a Silver.
+L shuffles their deck.
+L draws 5 cards.
+Turn 7 - maxishere
+m plays a Poacher.
+m draws a Gold.
+m gets +1 Action.
+m gets +$1.
+m plays a Merchant.
+m draws an Estate.
+m gets +1 Action.
+m plays a Bureaucrat.
+m gains a Silver.
+L reveals their hand: 2 Coppers, a Chapel, a Merchant, and a Council Room.
+m plays 2 Coppers and a Silver. (+$4)
+m gets +$1. (Merchant)
+m plays a Gold. (+$3)
+m buys and gains a Province.
+m draws 3 Coppers, a Silver, and an Estate.
+Turn 8 - Lord Rattington
+L plays a Council Room.
+L draws 3 cards.
+L gets +1 Buy.
+m draws a Copper.
+L plays 3 Coppers and 2 Silvers. (+$7)
+L buys and gains a Gold.
+L shuffles their deck.
+L draws 5 cards.
+Turn 8 - maxishere
+m plays 4 Coppers and a Silver. (+$6)
+m buys and gains a Gold.
+m shuffles their deck.
+m draws 3 Coppers, a Silver, and an Estate.
+Turn 9 - Lord Rattington
+L plays a Council Room.
+L draws 4 cards.
+L gets +1 Buy.
+m draws a Silver.
+L plays 3 Coppers, 2 Silvers, and a Gold. (+$10)
+L buys and gains a Province.
+L shuffles their deck.
+L draws 5 cards.
+Turn 9 - maxishere
+m plays 3 Coppers and 2 Silvers. (+$7)
+m buys and gains a Duchy.
+m draws 2 Coppers, a Silver, a Bureaucrat, and a Merchant.
+Turn 10 - Lord Rattington
+L plays a Council Room.
+L draws 4 cards.
+L gets +1 Buy.
+m draws a Poacher.
+L plays 2 Coppers, 2 Silvers, and a Gold. (+$9)
+L buys and gains a Province.
+L shuffles their deck.
+L draws 5 cards.
+Turn 10 - maxishere
+m plays a Poacher.
+m draws a Copper.
+m gets +1 Action.
+m gets +$1.
+m plays a Merchant.
+m draws an Estate.
+m gets +1 Action.
+m plays a Bureaucrat.
+m gains a Silver.
+L topdecks a Province.
+m plays 3 Coppers and a Silver. (+$5)
+m gets +$1. (Merchant)
+m buys and gains a Duchy.
+m draws a Silver, 2 Golds, an Estate, and a Province.
+Turn 11 - Lord Rattington
+L plays a Merchant.
+L draws a card.
+L gets +1 Action.
+L plays a Chapel.
+L trashes 2 Coppers.
+L draws 5 cards.
+Turn 11 - maxishere
+m plays a Silver and 2 Golds. (+$8)
+m buys and gains a Province.
+m shuffles their deck.
+m draws a Copper, a Silver, 2 Estates, and a Duchy.
+Turn 12 - Lord Rattington
+L plays a Council Room.
+L shuffles their deck.
+L draws 4 cards.
+L gets +1 Buy.
+m draws a Duchy.
+L plays a Copper, 2 Silvers, and a Gold. (+$8)
+L buys and gains a Province.
+L shuffles their deck.
+L draws 5 cards.
+Turn 12 - maxishere
+m plays a Copper and a Silver. (+$3)
+m buys and gains an Estate.
+m draws 2 Coppers, a Silver, a Gold, and a Province.
+Turn 13 - Lord Rattington
+L plays a Merchant.
+L draws a card.
+L gets +1 Action.
+L plays a Council Room.
+L draws 4 cards.
+L gets +1 Buy.
+m draws a Gold.
+L plays a Copper, a Silver, and a Gold. (+$6)
+L gets +$1. (Merchant)
+L plays a Silver. (+$2)
+L buys and gains a Province.
+L shuffles their deck.
+L draws 5 cards.
+Turn 13 - maxishere
+m plays 2 Coppers, a Silver, and 2 Golds. (+$10)
+m buys and gains a Province.
+m draws 2 Coppers, a Province, a Bureaucrat, and a Merchant.
+Turn 14 - Lord Rattington
+L plays a Merchant.
+L draws a card.
+L gets +1 Action.
+L plays a Silver. (+$2)
+L gets +$1. (Merchant)
+L plays a Silver. (+$2)
+L buys and gains a Duchy.
+L draws 5 cards.
+Turn 14 - maxishere
+m plays a Merchant.
+m draws a Silver.
+m gets +1 Action.
+m plays a Bureaucrat.
+m gains a Silver.
+L topdecks a Province.
+m plays 2 Coppers and a Silver. (+$4)
+m gets +$1. (Merchant)
+m buys and gains a Duchy.
+m draws a Copper, 2 Silvers, an Estate, and a Poacher.
+Turn 15 - Lord Rattington
+L plays a Council Room.
+L shuffles their deck.
+L draws 4 cards.
+L gets +1 Buy.
+m draws a Copper.
+L plays a Copper, 2 Silvers, and a Gold. (+$8)
+L buys and gains a Province.
