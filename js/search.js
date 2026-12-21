@@ -86,11 +86,13 @@ export function buyCombos(supply, coins, buys, maxBuys = 3) {
   return res;
 }
 
-// Base-set cards that give +Action and never cost anything to play, with the cards each
+// Base-set cards that never cost anything to play (the +Action ones and the pure-gain attacks), with the cards each
 // can take from the draw pile (Sentry looks at 2 after drawing 1; Cellar draws one per discard).
 const FREE_PLAYS = {
   Laboratory: () => 2, Market: () => 1, Festival: () => 0, Village: () => 1, Merchant: () => 1,
   Poacher: () => 1, Harbinger: () => 1, Sentry: () => 3, Cellar: hand => hand.length - 1,
+  // Terminal attacks that only add: +$2/+2 cards/Gold or Silver, and hurt the opponent.
+  Militia: () => 0, Witch: () => 2, Bandit: () => 0, Bureaucrat: () => 0,
 };
 
 export function rootOptions(snap) {

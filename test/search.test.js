@@ -57,3 +57,10 @@ test('Militia discard: drop the second terminal, not Copper', async () => {
   g.players[0].hand = ['Copper', 'Copper', 'Silver', 'Silver', 'Militia'];
   assert.deepEqual(pol.discardDown(g, 0, 2), ['Copper', 'Copper']);
 });
+
+test('Militia with an Action left is always played (no "go to Buy" option)', () => {
+  const snap = snapOf('./real-log-187423774-t11.txt',
+    ['Artisan', 'Festival', 'Harbinger', 'Laboratory', 'Library', 'Militia', 'Mine', 'Poacher', 'Remodel', 'Throne Room']);
+  snap.players[snap.me].hand.known = ['Gold', 'Estate', 'Copper', 'Militia'];
+  assert.deepEqual(rootOptions(snap).options.map(o => o.label), ['Play Militia']);
+});
