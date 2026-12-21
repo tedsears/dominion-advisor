@@ -5,7 +5,7 @@ import { CARDS, isAction, isTreasure, isVictory, isTerminal, cost } from './card
 // Rough strength of kingdom cards for a generic "engine-lite / big money" bot.
 const KINGDOM_VALUE = {
   Witch: 10, Laboratory: 8, Smithy: 7, Market: 6, 'Council Room': 6, Library: 6, Sentry: 5.5,
-  Militia: 6.5, Artisan: 6, Festival: 5, Moneylender: 4.5, Bandit: 4.5, Poacher: 3.5,
+  Militia: 6.5, Artisan: 6, Festival: 5, Moneylender: 3.5, Bandit: 4.5, Poacher: 3.5,
   Chapel: 0, Village: 3.5, Merchant: 3.5, Vassal: 3.5, Bureaucrat: 3, 'Throne Room': 3,
   Harbinger: 3, Mine: 2.5, Remodel: 2.5, Workshop: 2, Cellar: 2, Moat: 2.5, Gardens: 0,
 };
@@ -121,7 +121,8 @@ export class HeuristicPolicy {
     for (const c of g.pilesInGame) {
       if (!isAction(c) || !can(c)) continue;
       let v = KINGDOM_VALUE[c] ?? 2;
-      if (c === 'Chapel') v = (g.turnCounts[p] <= 2 && count('Chapel') === 0) ? 5 : -1;
+      // This rule can't play a Chapel deck well: opening Chapel lost 9% in tools/arena.mjs.
+      if (c === 'Chapel') v = -1;
       if (isTerminal(c)) {
         const allowed = Math.max(1, Math.floor(n / 12)) + villages;
         if (terminals >= allowed) v -= 6;
