@@ -157,7 +157,12 @@ function handleCardQuestion(G, q, name) {
   if (q.type.isOrder) { q.answerDone(); return true; }
   switch (name) {
     case 'START_GAME': return choose(q, [0]);
-    case 'MILITIA': case 'POACHER': return searchedDiscard(G, q, els.filter(Boolean), q.min || q.max);
+    case 'MILITIA': case 'POACHER': {
+      // searchedDiscard() exists, but in tools/arena.mjs it won 47-48% vs this rule, so the rule stays.
+      const n = q.min || q.max;
+      g.players[p].hand = els.filter(Boolean);
+      return choose(q, pick(G, q, pol.discardDown(g, p, n)));
+    }
     case 'CELLAR': return choose(q, pick(G, q, pol.cellarDiscards(g, p)).slice(0, q.max));
     case 'CHAPEL': return choose(q, pick(G, q, pol.chapelTrash(g, p)).slice(0, q.max));
     case 'THRONE_ROOM': {
